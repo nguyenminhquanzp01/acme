@@ -1,0 +1,11 @@
+{
+  "Version": 1,
+  "Hash": "RVC2BV6C6VMBKwMnbBlMEssLFHH1qESAI35CmhQqEN0=",
+  "Source": "ACME",
+  "BasePath": "_content/ACME",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": []
+}

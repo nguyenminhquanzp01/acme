@@ -1,0 +1,15 @@
+# Development Dockerfile for ACME
+# Uses the .NET SDK image and runs dotnet watch for hot reload with a bind-mounted source folder.
+FROM mcr.microsoft.com/dotnet/sdk:8.0 AS base
+WORKDIR /src
+
+# Copy csproj and restore dependencies (speeds up iterative builds)
+COPY [".", "./"]
+RUN dotnet restore "ACME.csproj"
+
+
+# ENV ASPNETCORE_URLS=http://+:80
+ENV ASPNETCORE_ENVIRONMENT=Development
+
+# Default entry: start dotnet watch. When using compose, the ./ACME folder will be mounted to /src, so changes on host affect the running app.
+# ENTRYPOINT ["dotnet", "watch", "run", "--urls", "http://+:80"]
