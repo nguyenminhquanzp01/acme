@@ -22,7 +22,7 @@ public class DirectoryController : ControllerBase
       NewAccount = Url.RouteUrl("NewAccount", null, "https"),
       NewOrder = Url.RouteUrl("NewOrder", null, "https"),
       NewAuthz = null,
-      RevokeCert = null,
+      RevokeCert = null,    
       KeyChange = Url.RouteUrl("KeyChange", null, "https"),
 
       Meta = new DirectoryMetadata

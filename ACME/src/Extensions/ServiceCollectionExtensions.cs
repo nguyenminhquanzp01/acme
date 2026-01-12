@@ -7,9 +7,9 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace ACME.Extensions;
 
- public static class ServiceCollectionExtensions
+public static class ServiceCollectionExtensions
 {
-    public static IServiceCollection AddAcmeServer(this IServiceCollection services, IConfiguration configuration, 
+    public static IServiceCollection AddAcmeServer(this IServiceCollection services, IConfiguration configuration,
         string sectionName = "AcmeServer")
     {
         services.AddControllers();
@@ -21,7 +21,7 @@ namespace ACME.Extensions;
         services.AddScoped<IRequestValidationService, DefaultRequestValidationService>();
         services.AddScoped<INonceService, DefaultNonceService>();
         services.AddScoped<IAccountService, DefaultAccountService>();
-        // services.AddScoped<IOrderService, DefaultOrderService>();
+        services.AddScoped<IOrderService, DefaultOrderService>();
 
         // services.AddScoped<IAuthorizationFactory, DefaultAuthorizationFactory>();
         //
@@ -43,7 +43,7 @@ namespace ACME.Extensions;
             opt.Filters.Add(typeof(ValidateAcmeRequestFilter));//validates JWS, nonce, signature, url, alg, kid/jwk
             // opt.Filters.Add(typeof(AcmeIndexLinkFilter));
 
-            opt.ModelBinderProviders.Insert(0, new AcmeModelBindingProvider()); 
+            opt.ModelBinderProviders.Insert(0, new AcmeModelBindingProvider());
         });
 
         // var acmeServerConfig = configuration.GetSection(sectionName);

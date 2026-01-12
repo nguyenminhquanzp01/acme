@@ -1,1 +1,1 @@
-sudo certbot certonly --manual --preferred-challenges dns --dry-run --server https://localhost:8888/ --no-verify-ssl -d test.example.com
+sudo certbot certonly --manual --preferred-challenges dns --dry-run --server https://localhost:8888/ --no-verify-ssl -d gg.example2.com

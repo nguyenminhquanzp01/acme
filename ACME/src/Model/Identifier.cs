@@ -9,4 +9,5 @@ public class Identifier
 
     public string OrderId { get; set; }
     public Order Order { get; set; } = null!;
+    public bool IsWildcard => Value.StartsWith("*");
 }

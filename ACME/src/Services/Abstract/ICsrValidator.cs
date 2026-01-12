@@ -1,0 +1,8 @@
+using System.Threading;
+using System.Threading.Tasks;
+using ACME.Model;
+
+public interface ICsrValidator
+{
+    Task<(bool isValid, AcmeError? error)> ValidateCsrAsync(Order order, string csr, CancellationToken cancellationToken);
+}

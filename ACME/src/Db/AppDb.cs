@@ -56,6 +56,12 @@ public class AppDb(DbContextOptions options) : DbContext(options)
             .Property(o => o.Error)
             .HasConversion(converter)
             .HasColumnType("json");
+        modelBuilder.Entity<Challenge>(entity =>
+        {
+            entity.Property(c => c.Error)
+                .HasConversion(converter)
+                .HasColumnType("json");
+        });
         modelBuilder.Entity<Nonce>(entity =>
         {
             entity.HasKey(n => n.Token);

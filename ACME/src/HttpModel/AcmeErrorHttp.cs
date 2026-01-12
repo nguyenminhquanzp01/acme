@@ -4,7 +4,7 @@ namespace ACME.HttpModel;
 
 public class AcmeErrorHttp
 {
-    public AcmeErrorHttp(Model.AcmeError model)
+    public AcmeErrorHttp(AcmeError model)
     {
         if (model is null)
             throw new System.ArgumentNullException(nameof(model));
@@ -30,7 +30,7 @@ public class AcmeErrorHttp
 
     public string Type { get; set; }
     public string Detail { get; set; }
-        
+
     public List<AcmeErrorHttp>? Subproblems { get; set; }
     public IdentifierHttp? Identifier { get; set; }
 }

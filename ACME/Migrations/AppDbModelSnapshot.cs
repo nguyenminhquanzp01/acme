@@ -50,6 +50,9 @@ namespace ACME.Migrations
                     b.Property<DateTimeOffset>("ExpiresAt")
                         .HasColumnType("datetime(6)");
 
+                    b.Property<string>("IdentifierId")
+                        .HasColumnType("varchar(255)");
+
                     b.Property<string>("IdentifierType")
                         .IsRequired()
                         .HasColumnType("longtext");
@@ -67,6 +70,8 @@ namespace ACME.Migrations
 
                     b.HasKey("AuthorizationId");
 
+                    b.HasIndex("IdentifierId");
+
                     b.HasIndex("OrderId");
 
                     b.ToTable("Authorizations");
@@ -81,8 +86,8 @@ namespace ACME.Migrations
                         .IsRequired()
                         .HasColumnType("varchar(255)");
 
-                    b.Property<string>("ErrorJson")
-                        .HasColumnType("longtext");
+                    b.Property<string>("Error")
+                        .HasColumnType("json");
 
                     b.Property<int>("Status")
                         .HasColumnType("int");
@@ -99,7 +104,7 @@ namespace ACME.Migrations
                         .IsRequired()
                         .HasColumnType("longtext");
 
-                    b.Property<DateTimeOffset?>("ValidatedAt")
+                    b.Property<DateTimeOffset?>("Validated")
                         .HasColumnType("datetime(6)");
 
                     b.HasKey("ChallengeId");
@@ -152,7 +157,10 @@ namespace ACME.Migrations
                         .IsRequired()
                         .HasColumnType("varchar(36)");
 
-                    b.Property<string>("Certificate")
+                    b.Property<byte[]>("Certificate")
+                        .HasColumnType("longblob");
+
+                    b.Property<string>("CertificateSigningRequest")
                         .HasColumnType("longtext");
 
                     b.Property<DateTimeOffset>("CreatedAt")
@@ -161,22 +169,21 @@ namespace ACME.Migrations
                     b.Property<string>("Error")
                         .HasColumnType("json");
 
-                    b.Property<DateTimeOffset>("Expires")
+                    b.Property<DateTimeOffset?>("Expires")
                         .HasColumnType("datetime(6)");
 
                     b.Property<string>("Finalize")
                         .IsRequired()
                         .HasColumnType("longtext");
 
-                    b.Property<DateTimeOffset>("NotAfter")
+                    b.Property<DateTimeOffset?>("NotAfter")
                         .HasColumnType("datetime(6)");
 
-                    b.Property<DateTimeOffset>("NotBefore")
+                    b.Property<DateTimeOffset?>("NotBefore")
                         .HasColumnType("datetime(6)");
 
-                    b.Property<string>("Status")
-                        .IsRequired()
-                        .HasColumnType("longtext");
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
 
                     b.HasKey("OrderId");
 
@@ -187,11 +194,17 @@ namespace ACME.Migrations
 
             modelBuilder.Entity("ACME.Model.Authorization", b =>
                 {
+                    b.HasOne("ACME.Model.Identifier", "Identifier")
+                        .WithMany()
+                        .HasForeignKey("IdentifierId");
+
                     b.HasOne("ACME.Model.Order", "Order")
                         .WithMany("Authorizations")
                         .HasForeignKey("OrderId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("Identifier");
 
                     b.Navigation("Order");
                 });
