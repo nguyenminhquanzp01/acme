@@ -129,6 +129,11 @@ public class OrderController : ControllerBase
             throw new NotFoundException();
 
         var challengeResponse = new ChallengeHttp(challenge, GetChallengeUrl(challenge));
+
+        // Add Link header pointing to parent authorization (required by ACME spec)
+        var authorizationUrl = Url.RouteUrl("GetAuthorization", new { orderId, authId }, "https");
+        Response.Headers.Append("Link", $"<{authorizationUrl}>; rel=\"up\"");
+
         return challengeResponse;
     }
 

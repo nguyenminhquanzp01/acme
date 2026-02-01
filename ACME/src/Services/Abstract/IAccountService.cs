@@ -9,7 +9,7 @@ public interface IAccountService
 
     Task<Account?> FindAccountAsync(Jwk jwk, CancellationToken cancellationToken);
 
-    Task<Account?> LoadAcountAsync(string accountId, CancellationToken cancellationToken);
+    Task<Account?> LoadAccountAsync(string accountId, CancellationToken cancellationToken);
 
     Task<Account> FromRequestAsync(CancellationToken cancellationToken);
 }

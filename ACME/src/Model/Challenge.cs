@@ -9,7 +9,6 @@ public class Challenge
     public string ChallengeId { get; set; } = Guid.NewGuid().ToString();
 
     public string Type { get; set; } = null!;
-    public string Url { get; set; } = null!;
 
     public ChallengeStatus Status { get; set; }
 

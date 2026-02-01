@@ -16,7 +16,7 @@ public class DefaultAccountService(IAcmeRequestProvider requestProvider, AppDb d
         {
             Jwk = jwk,
             Contacts = contacts,
-            TermsOfServiceAgreed =  termsOfServiceAgreed ? DateTimeOffset.UtcNow : (DateTimeOffset?)null
+            TermsOfServiceAgreed = termsOfServiceAgreed ? DateTimeOffset.UtcNow : (DateTimeOffset?)null
         };
         db.Accounts.Add(newAccount);
         await db.SaveChangesAsync(cancellationToken);
@@ -37,13 +37,13 @@ public class DefaultAccountService(IAcmeRequestProvider requestProvider, AppDb d
 
         //TODO: Get accountId from Kid?
         var accountId = requestHeader.GetAccountId();
-        var account = await LoadAcountAsync(accountId, cancellationToken);
+        var account = await LoadAccountAsync(accountId, cancellationToken);
         ValidateAccount(account);
 
         return account!;
     }
 
-    public async Task<Account?> LoadAcountAsync(string accountId, CancellationToken cancellationToken)
+    public async Task<Account?> LoadAccountAsync(string accountId, CancellationToken cancellationToken)
     {
         return await db.Accounts.Where(a => a.AccountId == accountId).FirstOrDefaultAsync(cancellationToken);
     }

@@ -85,25 +85,27 @@ public class DefaultRequestValidationService(
         logger.LogDebug("Attempting to validate signature ...");
 
         var jwk = header.Jwk;
-        if(jwk == null)
+        if (jwk == null)
         {
             try
             {
                 var accountId = header.GetAccountId();
-                var account = await _accountService.LoadAcountAsync(accountId, cancellationToken);
+                Console.WriteLine("accountId: " + accountId);
+                var account = await _accountService.LoadAccountAsync(accountId, cancellationToken);
+                Console.WriteLine("account: " + account.AccountId);
                 jwk = account?.Jwk;
-            } 
+            }
             catch (InvalidOperationException)
             {
                 throw new MalformedRequestException("KID could not be found.");
             }
         }
 
-        if(jwk == null)
+        if (jwk == null)
             throw new MalformedRequestException("Could not load JWK.");
 
         var securityKey = jwk.SecurityKey;
-        
+
         using var signatureProvider = new AsymmetricSignatureProvider(securityKey, header.Alg);
         var plainText = System.Text.Encoding.UTF8.GetBytes($"{request.Header}.{request.Payload ?? ""}");
         var signature = Base64UrlEncoder.DecodeBytes(request.Signature);

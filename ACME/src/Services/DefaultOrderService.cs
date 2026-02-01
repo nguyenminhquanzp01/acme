@@ -31,6 +31,8 @@ public class DefaultOrderService : IOrderService
 
         var order = new Order
         {
+            Account = account,
+            Identifiers = [.. identifiers],
             NotBefore = notBefore,
             NotAfter = notAfter
         };
@@ -121,7 +123,7 @@ public class DefaultOrderService : IOrderService
 
     private async Task<Order> HandleLoadOrderAsync(Account account, string orderId, OrderStatus? expectedStatus, CancellationToken cancellationToken)
     {
-        var order = await _db.Orders.Include(o => o.Authorizations).ThenInclude(a => a.Challenges).FirstOrDefaultAsync(o => o.OrderId == orderId, cancellationToken);
+        var order = await _db.Orders.Include(o => o.Identifiers).Include(o => o.Authorizations).ThenInclude(a => a.Challenges).FirstOrDefaultAsync(o => o.OrderId == orderId, cancellationToken);
         if (order == null)
             throw new NotFoundException();
 

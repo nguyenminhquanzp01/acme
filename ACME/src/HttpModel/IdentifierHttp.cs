@@ -1,4 +1,5 @@
 ﻿using ACME.Model;
+using System.Text.Json.Serialization;
 
 namespace ACME.HttpModel;
 
@@ -7,13 +8,23 @@ namespace ACME.HttpModel;
 /// </summary>
 public class IdentifierHttp
 {
-    public IdentifierHttp(Identifier model)
+    /// <summary>
+    /// Constructor for JSON deserialization. Parameter names must match property names.
+    /// </summary>
+    [JsonConstructor]
+    public IdentifierHttp(string type, string value)
+    {
+        Type = type ?? throw new System.ArgumentNullException(nameof(type));
+        Value = value ?? throw new System.ArgumentNullException(nameof(value));
+    }
+
+    /// <summary>
+    /// Constructor for creating from domain model.
+    /// </summary>
+    public IdentifierHttp(Identifier model) : this(model.Type, model.Value)
     {
         if (model is null)
             throw new System.ArgumentNullException(nameof(model));
-
-        Type = model.Type;
-        Value = model.Value;
     }
 
     public string Type { get; }

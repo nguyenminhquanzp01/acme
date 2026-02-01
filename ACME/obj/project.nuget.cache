@@ -1,9 +1,10 @@
 {
   "version": 2,
-  "dgSpecHash": "sb/exA29LNM=",
+  "dgSpecHash": "/hc/IfSMovc=",
   "success": true,
   "projectFilePath": "C:\\Users\\quan\\RiderProjects\\ACME\\ACME\\ACME.csproj",
   "expectedPackageFiles": [
+    "C:\\Users\\quan\\.nuget\\packages\\dnsclient\\1.3.2\\dnsclient.1.3.2.nupkg.sha512",
     "C:\\Users\\quan\\.nuget\\packages\\dotenv.net\\4.0.0\\dotenv.net.4.0.0.nupkg.sha512",
     "C:\\Users\\quan\\.nuget\\packages\\humanizer.core\\2.14.1\\humanizer.core.2.14.1.nupkg.sha512",
     "C:\\Users\\quan\\.nuget\\packages\\microsoft.aspnetcore.http\\2.2.2\\microsoft.aspnetcore.http.2.2.2.nupkg.sha512",

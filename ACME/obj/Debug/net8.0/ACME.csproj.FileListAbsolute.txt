@@ -410,3 +410,4 @@ C:\Users\quan\RiderProjects\ACME\ACME\obj\Debug\net8.0\ACME.pdb
 C:\Users\quan\RiderProjects\ACME\ACME\obj\Debug\net8.0\ACME.genruntimeconfig.cache
 C:\Users\quan\RiderProjects\ACME\ACME\obj\Debug\net8.0\ref\ACME.dll
 C:\Users\quan\RiderProjects\ACME\ACME\obj\Debug\net8.0\ACME.sourcelink.json
+C:\Users\quan\RiderProjects\ACME\ACME\bin\Debug\net8.0\DnsClient.dll

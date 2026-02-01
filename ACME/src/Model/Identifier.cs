@@ -1,4 +1,6 @@
-﻿namespace ACME.Model;
+﻿using System.Text.Json.Serialization;
+
+namespace ACME.Model;
 
 public class Identifier
 {
@@ -6,8 +8,8 @@ public class Identifier
 
     public string Type { get; set; } = null!; // "dns"
     public string Value { get; set; } = null!; // example.com
-
+    [JsonIgnore]
+    public Authorization Authorization { get; set; }
     public string OrderId { get; set; }
-    public Order Order { get; set; } = null!;
     public bool IsWildcard => Value.StartsWith("*");
 }

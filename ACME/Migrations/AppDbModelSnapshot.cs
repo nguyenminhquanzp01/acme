@@ -51,15 +51,8 @@ namespace ACME.Migrations
                         .HasColumnType("datetime(6)");
 
                     b.Property<string>("IdentifierId")
+                        .IsRequired()
                         .HasColumnType("varchar(255)");
-
-                    b.Property<string>("IdentifierType")
-                        .IsRequired()
-                        .HasColumnType("longtext");
-
-                    b.Property<string>("IdentifierValue")
-                        .IsRequired()
-                        .HasColumnType("longtext");
 
                     b.Property<string>("OrderId")
                         .IsRequired()
@@ -70,7 +63,8 @@ namespace ACME.Migrations
 
                     b.HasKey("AuthorizationId");
 
-                    b.HasIndex("IdentifierId");
+                    b.HasIndex("IdentifierId")
+                        .IsUnique();
 
                     b.HasIndex("OrderId");
 
@@ -100,10 +94,6 @@ namespace ACME.Migrations
                         .IsRequired()
                         .HasColumnType("longtext");
 
-                    b.Property<string>("Url")
-                        .IsRequired()
-                        .HasColumnType("longtext");
-
                     b.Property<DateTimeOffset?>("Validated")
                         .HasColumnType("datetime(6)");
 
@@ -120,7 +110,6 @@ namespace ACME.Migrations
                         .HasColumnType("varchar(255)");
 
                     b.Property<string>("OrderId")
-                        .IsRequired()
                         .HasColumnType("varchar(255)");
 
                     b.Property<string>("Type")
@@ -172,10 +161,6 @@ namespace ACME.Migrations
                     b.Property<DateTimeOffset?>("Expires")
                         .HasColumnType("datetime(6)");
 
-                    b.Property<string>("Finalize")
-                        .IsRequired()
-                        .HasColumnType("longtext");
-
                     b.Property<DateTimeOffset?>("NotAfter")
                         .HasColumnType("datetime(6)");
 
@@ -195,8 +180,10 @@ namespace ACME.Migrations
             modelBuilder.Entity("ACME.Model.Authorization", b =>
                 {
                     b.HasOne("ACME.Model.Identifier", "Identifier")
-                        .WithMany()
-                        .HasForeignKey("IdentifierId");
+                        .WithOne("Authorization")
+                        .HasForeignKey("ACME.Model.Authorization", "IdentifierId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.HasOne("ACME.Model.Order", "Order")
                         .WithMany("Authorizations")
@@ -222,13 +209,9 @@ namespace ACME.Migrations
 
             modelBuilder.Entity("ACME.Model.Identifier", b =>
                 {
-                    b.HasOne("ACME.Model.Order", "Order")
+                    b.HasOne("ACME.Model.Order", null)
                         .WithMany("Identifiers")
-                        .HasForeignKey("OrderId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Order");
+                        .HasForeignKey("OrderId");
                 });
 
             modelBuilder.Entity("ACME.Model.Order", b =>
@@ -250,6 +233,12 @@ namespace ACME.Migrations
             modelBuilder.Entity("ACME.Model.Authorization", b =>
                 {
                     b.Navigation("Challenges");
+                });
+
+            modelBuilder.Entity("ACME.Model.Identifier", b =>
+                {
+                    b.Navigation("Authorization")
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("ACME.Model.Order", b =>
